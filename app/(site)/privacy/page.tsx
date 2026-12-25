@@ -115,7 +115,7 @@ export default function PrivacyPage() {
             Googleによる情報の取扱いについては、「<a href="https://policies.google.com/technologies/partner-sites?hl=ja" className="text-primary underline underline-offset-4">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>」をご確認ください。利用者は、ブラウザの設定でCookieを無効にすることにより、情報の収集を拒否できます。
           </p>
         </section>
-        <p className="mt-8 text-right">2025年12月24日制定</p>
+        <p className="mt-8 text-right">2025年12月24日制定<br />2026年12月26日改定</p>
       </div>
     </div>
   )

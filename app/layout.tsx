@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: './' },
   title: {
-    default: `${SITE_NAME}｜月額2,200円で使える本格CBTシステム`,
+    // 検索順位への影響を抑えるため、旧サイトと同じ題名にしている（2026年12月に移転）。
+    default: `${SITE_NAME}｜格安で使える本格CBTシステム`,
     template: `%s | ${SITE_NAME}`,
   },
   description: '司法試験・予備試験の論文式と短答式を、CBT形式で繰り返し演習。月額2,200円（税込）、14日間無料体験。令和8年司法試験の合格体験記を公開中。',
