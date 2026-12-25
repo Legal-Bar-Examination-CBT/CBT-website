@@ -7,9 +7,7 @@ import { Entrance, Passed } from "@/components/home/entrance"
 import { Hero } from "@/components/home/hero"
 import { QaList } from "@/components/qa-list"
 import { Closing, Cta, Heading, More, Section } from "@/components/section"
-import { getBlogList } from "@/lib/microcms"
 import { SITE_NAME } from "@/lib/site-brand"
-import { SHOW_COLUMNS } from "@/lib/site-navigation"
 import { formatUpdateDate, updates } from "@/lib/updates"
 import { VOICE_NAME, VOICE_PATH } from "@/lib/voice-r8"
 
@@ -64,10 +62,7 @@ const faqs = [
   ["いつでも解約できますか？", "はい。解約も再開も、いつでもできます。"],
 ]
 
-export default async function HomePage() {
-  // 見本の記事はトップに出さない
-  const columns = (SHOW_COLUMNS ? await getBlogList() : []).filter((c) => !c.title.startsWith("（サンプル）")).slice(0, 3)
-
+export default function HomePage() {
   return (
     <div className="bg-white">
       <Hero />
@@ -221,39 +216,19 @@ export default async function HomePage() {
         <p className="mt-10 text-center"><More href="/guide">使い方をくわしく見る</More></p>
       </Section>
 
-      {/* アップデートとコラム */}
+      {/* アップデート */}
       <Section>
-        <div className={SHOW_COLUMNS ? "grid gap-14 md:grid-cols-2 md:gap-12" : "mx-auto max-w-3xl"}>
-          <div>
-            <h2 className="text-2xl font-bold text-ink">アップデート</h2>
-            <ul className="mt-5 divide-y border-y">
-              {updates.slice(0, 4).map((u) => (
-                <li key={u.version} className="py-4">
-                  <p className="text-sm"><time dateTime={u.date}>{formatUpdateDate(u.date)}</time>　{u.version}</p>
-                  <p className="mt-1 font-medium leading-relaxed">{u.changes[0]}</p>
-                </li>
-              ))}
-            </ul>
-            <More href="/updates" className="mt-6">アップデート一覧</More>
-          </div>
-          {SHOW_COLUMNS && <div>
-            <h2 className="text-2xl font-bold text-ink">コラム</h2>
-            <ul className="mt-5 divide-y border-y">
-              {columns.length === 0 && <li className="py-4">記事を準備しています。</li>}
-              {columns.map((c) => (
-                <li key={c.id} className="py-4">
-                  <Link href={`/columns/${c.id}`} className="group block">
-                    <time dateTime={c.publishedAt} className="text-sm">
-                      {new Date(c.publishedAt).toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Tokyo" })}
-                    </time>
-                    <span className="mt-1 block font-bold leading-relaxed text-primary group-hover:underline">{c.title}</span>
-                    {c.description && <span className="mt-1 block text-sm leading-relaxed">{c.description}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <More href="/columns" className="mt-6">コラム一覧</More>
-          </div>}
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-2xl font-bold text-ink">アップデート</h2>
+          <ul className="mt-5 divide-y border-y">
+            {updates.slice(0, 4).map((u) => (
+              <li key={u.version} className="py-4">
+                <p className="text-sm"><time dateTime={u.date}>{formatUpdateDate(u.date)}</time>　{u.version}</p>
+                <p className="mt-1 font-medium leading-relaxed">{u.changes[0]}</p>
+              </li>
+            ))}
+          </ul>
+          <More href="/updates" className="mt-6">アップデート一覧</More>
         </div>
       </Section>
 

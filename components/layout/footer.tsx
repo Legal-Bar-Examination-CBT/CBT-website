@@ -2,7 +2,6 @@ import Link from "next/link"
 import Image from "next/image"
 import { MapPin, Clock, Mail, ExternalLink } from "lucide-react"
 import { PRIVACY_URL, SITE_NAME, TERMS_URL } from "@/lib/site-brand"
-import { SHOW_COLUMNS } from "@/lib/site-navigation"
 import { VOICE_PATH } from "@/lib/voice-r8"
 import { Separator } from "@/components/ui/separator"
 
@@ -20,7 +19,6 @@ const footerLinks = {
   content: {
     title: "コンテンツ",
     links: [
-      ...(SHOW_COLUMNS ? [{ label: "コラム", href: "/columns" }] : []),
       { label: "アップデート情報", href: "/updates" },
     ],
   },

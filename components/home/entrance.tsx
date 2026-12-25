@@ -1,8 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { Calendar14, FormSheet, LaptopArt, PastExams, Study } from "@/components/illustrations"
-import { SHOW_COLUMNS } from "@/lib/site-navigation"
+import { Calendar14, FormSheet, LaptopArt, PastExams } from "@/components/illustrations"
 import { VOICE_PATH } from "@/lib/voice-r8"
 
 /** アプリのメニューと同じ2つの入口。色もアプリに合わせる。 */
@@ -15,9 +14,7 @@ const guides = [
   { Art: PastExams, t: "収録過去問", d: "16年分の年度と科目", href: "/features#kakomon" },
   { Art: LaptopArt, t: "使い方", d: "登録から採点まで", href: "/guide" },
   { Art: Calendar14, t: "料金比較", d: "月額2,200円（税込）", href: "/pricing" },
-  SHOW_COLUMNS
-    ? { Art: Study, t: "コラム", d: "CBT対策の読みもの", href: "/columns" }
-    : { Art: FormSheet, t: "よくある質問", d: "登録・料金・解約など", href: "/faq" },
+  { Art: FormSheet, t: "よくある質問", d: "登録・料金・解約など", href: "/faq" },
 ]
 
 export const Passed = ({ className }: { className?: string }) => (

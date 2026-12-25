@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
 import { SITE_NAME } from '@/lib/site-brand'
 import { SITE_URL } from '@/lib/site-url'
 import './globals.css'
@@ -67,7 +66,6 @@ export default function RootLayout({
     <html lang="ja" className={`${geist.variable} ${geistMono.variable} ${notoSansJP.variable} ${notoSerifJP.variable}`}>
       <body className="font-sans antialiased">
         {children}
-        <Analytics />
       </body>
     </html>
   )
