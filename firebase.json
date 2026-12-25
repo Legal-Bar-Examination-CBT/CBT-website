@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "shihou-cbt",
+    "site": "shihou-cbt-site",
     "public": "out",
     "cleanUrls": true,
     "trailingSlash": false,
