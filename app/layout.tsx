@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google'
+import { Analytics } from '@/components/analytics'
 import { SITE_NAME } from '@/lib/site-brand'
 import { SITE_URL } from '@/lib/site-url'
 import './globals.css'
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: './' },
   title: {
-    default: `${SITE_NAME} | shihou-cbt.com`,
+    default: `${SITE_NAME}｜月額2,200円で使える本格CBTシステム`,
     template: `%s | ${SITE_NAME}`,
   },
   description: '司法試験・予備試験の論文式と短答式を、CBT形式で繰り返し演習。月額2,200円（税込）、14日間無料体験。令和8年司法試験の合格体験記を公開中。',
@@ -45,6 +46,8 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
   },
   twitter: { card: 'summary_large_image' },
+  // Search Console の所有者確認。消すと確認が外れる。
+  verification: { google: 'V4Wv5XQHAvUiFqE5sr08LoqeID27z4Uiv-kDgwBlky8' },
   robots: {
     index: true,
     follow: true,
@@ -66,6 +69,7 @@ export default function RootLayout({
     <html lang="ja" className={`${geist.variable} ${geistMono.variable} ${notoSansJP.variable} ${notoSerifJP.variable}`}>
       <body className="font-sans antialiased">
         {children}
+        <Analytics />
       </body>
     </html>
   )
