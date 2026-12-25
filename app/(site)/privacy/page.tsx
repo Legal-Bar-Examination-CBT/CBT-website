@@ -8,7 +8,8 @@ export const metadata: Metadata = {
 }
 
 /**
- * 演習アプリの /privacy-policy と同じ文面（2025年12月24日制定）。変更するときは両方を揃えること。
+ * 第1〜8条は演習アプリの /privacy-policy と同じ文面（2025年12月24日制定）。変更するときは両方を揃えること。
+ * 第9条はこのサイトだけのもの。Google アナリティクスを外すときは一緒に消す。
  */
 type Block = string | string[]
 const sections: { h: string; body: Block[] }[] = [
@@ -105,6 +106,15 @@ export default function PrivacyPage() {
           <p className="font-bold">{SITE_NAME}事務局</p>
           <p>連絡先：<a href="mailto:info@shihou-cbt.com" className="text-primary underline underline-offset-4">info@shihou-cbt.com</a></p>
         </div>
+        <section className="mt-10">
+          <h2 className="text-xl font-bold text-ink">9. アクセス解析ツールの利用</h2>
+          <p className="mt-3 leading-loose">
+            本ウェブサイトでは、利用状況の把握と改善のため、Google LLCが提供するGoogleアナリティクスを利用しています。GoogleアナリティクスはCookie等を使用して、閲覧したページ、利用環境等の情報を収集し、これらの情報はGoogle LLCに送信されます。収集される情報に、氏名、メールアドレス等の利用者を直接特定する情報は含まれません。
+          </p>
+          <p className="mt-3 leading-loose">
+            Googleによる情報の取扱いについては、「<a href="https://policies.google.com/technologies/partner-sites?hl=ja" className="text-primary underline underline-offset-4">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>」をご確認ください。利用者は、ブラウザの設定でCookieを無効にすることにより、情報の収集を拒否できます。
+          </p>
+        </section>
         <p className="mt-8 text-right">2025年12月24日制定</p>
       </div>
     </div>
