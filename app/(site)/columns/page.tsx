@@ -14,6 +14,8 @@ import {
   isMicroCMSConfigured,
 } from "@/lib/microcms"
 
+import { PageHeader } from "@/components/page-header"
+
 export const metadata: Metadata = {
   title: "コラム",
   description: "司法試験対策、CBT活用術、開発ノートなど、学習に役立つ情報を発信しています。",
@@ -80,25 +82,10 @@ export default async function ColumnsPage({ searchParams }: PageProps) {
   }, {})
 
   return (
-    <div className="pt-16">
-      <section className="relative py-16 lg:py-20 overflow-hidden border-b">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5 -z-10" />
-
+    <div className="bg-white">
+      <PageHeader title="コラム">司法試験対策のノウハウやCBTの活用術など、学習に役立つ情報をお届けします。</PageHeader>
+      <section className="border-b py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <Badge variant="secondary" className="mb-4">
-              Columns
-            </Badge>
-            <h1 className="text-4xl font-bold text-foreground sm:text-5xl text-balance">
-              学習に役立つ
-              <span className="text-primary">コラム</span>
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-              司法試験対策のノウハウ、CBTの活用術、開発の裏話など、
-              学習をサポートする情報をお届けします。
-            </p>
-          </div>
-
           {!isMicroCMSConfigured() ? (
             <p className="mt-6 max-w-2xl mx-auto rounded-lg border border-dashed bg-muted/50 px-4 py-3 text-left text-sm text-muted-foreground sm:text-center">
               microCMS 連携には{" "}
@@ -121,7 +108,7 @@ export default async function ColumnsPage({ searchParams }: PageProps) {
           <form
             action="/columns"
             method="get"
-            className="mt-8 max-w-xl mx-auto"
+            className="max-w-xl mx-auto"
             role="search"
           >
             {categoryFilter ? (
@@ -144,9 +131,6 @@ export default async function ColumnsPage({ searchParams }: PageProps) {
                 検索
               </Button>
             </div>
-            <p className="mt-2 text-center text-xs text-muted-foreground">
-              microCMS のキーワード検索（記事 API の検索対象フィールドに準じます）
-            </p>
             {q ? (
               <p className="mt-2 text-center text-sm text-foreground">
                 検索: 「{q}」
@@ -362,15 +346,15 @@ export default async function ColumnsPage({ searchParams }: PageProps) {
 
               <Card className="bg-primary text-primary-foreground">
                 <CardHeader>
-                  <CardTitle className="text-lg">無料で始める</CardTitle>
+                  <CardTitle className="text-lg">14日間、無料で試せます</CardTitle>
                   <CardDescription className="text-primary-foreground/80">
-                    今すぐアカウントを作成して、すべての機能をお試しください。
+                    お申し込み後、招待コードをお送りします。
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Button variant="secondary" className="w-full" asChild>
-                    <Link href="/register">
-                      アカウント作成
+                    <Link href="/trial">
+                      14日間無料で試す
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>

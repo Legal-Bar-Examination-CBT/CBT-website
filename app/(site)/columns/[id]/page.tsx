@@ -50,7 +50,7 @@ export default async function ColumnDetailPage({ params }: Props) {
   const readMin = estimateReadMinutes(blog.description, blog.content)
 
   return (
-    <div className="pt-16">
+    <div className="bg-white">
       <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <Button variant="ghost" size="sm" className="mb-8 -ml-2" asChild>
           <Link href="/columns">
