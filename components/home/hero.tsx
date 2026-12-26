@@ -20,7 +20,7 @@ export function Hero({ layout = "side" }: { layout?: HeroLayout }) {
         <div className={cn(!side && "md:text-center")}>
           <h1
             className={cn(
-              "text-[2.125rem] font-bold leading-[1.35] sm:text-5xl sm:leading-[1.35]",
+              "text-[2.125rem] font-bold leading-[1.35] max-[359px]:text-[1.875rem] sm:text-5xl sm:leading-[1.35]",
               side && "md:text-[2rem] md:leading-[1.35] lg:text-[2.5rem] lg:leading-[1.35] xl:text-5xl xl:leading-[1.35]"
             )}
           >

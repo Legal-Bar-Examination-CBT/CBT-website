@@ -171,7 +171,7 @@ export default function FeaturesPage() {
       </Section>
 
       <Section id="ai">
-        <div className="rounded-2xl border-2 border-dashed border-primary/40 p-8 text-center sm:p-12">
+        <div className="rounded-2xl border-2 border-dashed border-primary/40 p-8 text-center max-[359px]:p-6 sm:p-12">
           <p className="font-bold text-primary">準備中</p>
           <Heading lines={["AIノートテーキング"]} className="mt-2" />
           <Lead>現在はまだお使いいただけません。公開の際はアップデート情報に掲載します。</Lead>

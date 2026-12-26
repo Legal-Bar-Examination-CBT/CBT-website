@@ -82,7 +82,7 @@ export default function HomePage() {
         <ul className="mt-10 grid grid-cols-3 gap-2 md:gap-5">
           {problems.map((p) => (
             <li key={p.src} className="flex flex-col overflow-hidden rounded-xl bg-white px-2 pt-4 md:rounded-2xl md:px-6 md:pt-7">
-              <h3 className="text-[0.9375rem] font-bold leading-snug text-ink md:text-lg lg:text-xl"><Phrases of={p.t} /></h3>
+              <h3 className="text-[0.9375rem] font-bold leading-snug text-ink max-[359px]:text-sm md:text-lg lg:text-xl"><Phrases of={p.t} /></h3>
               <p className="mt-2 text-xs leading-relaxed md:text-base md:leading-relaxed"><Phrases of={p.d} /></p>
               <Image src={p.src} alt="" width={p.w} height={p.h} sizes="200px" className="mx-auto mt-auto h-24 w-auto pt-3 md:h-44 md:pt-6" />
             </li>

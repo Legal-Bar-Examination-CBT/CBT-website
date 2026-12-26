@@ -70,10 +70,10 @@ export default function GuidePage() {
         <Heading lines={["始め方"]} />
         <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {start.map(({ Art, t, d }, i) => (
-            <li key={t} className="flex items-start gap-5 md:block">
-              <Art className="w-24 shrink-0 md:mx-auto md:w-32" />
+            <li key={t} className="flex items-start gap-5 max-[359px]:gap-4 md:block">
+              <Art className="w-24 shrink-0 max-[359px]:w-20 md:mx-auto md:w-32" />
               <div className="md:mt-6">
-                <h3 className="text-xl font-bold leading-snug text-ink md:text-center md:text-lg lg:text-xl">
+                <h3 className="text-xl font-bold leading-snug text-ink max-[359px]:text-lg md:text-center md:text-lg lg:text-xl">
                   <span className="text-base"><Step n={i + 1} /></span>
                   {t}
                 </h3>
@@ -125,10 +125,10 @@ export default function GuidePage() {
         <Heading lines={["練習のコツ"]} />
         <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:gap-6">
           {tips.map(({ Icon, t, d }) => (
-            <li key={t} className="flex gap-5 rounded-2xl bg-white p-6 sm:p-7">
+            <li key={t} className="flex gap-5 rounded-2xl bg-white p-6 max-[359px]:gap-4 sm:p-7">
               <Icon aria-hidden="true" className="mt-0.5 size-8 shrink-0 text-primary" strokeWidth={1.75} />
               <div>
-                <h3 className="text-xl font-bold text-ink">{t}</h3>
+                <h3 className="text-xl font-bold text-ink max-[359px]:text-lg">{t}</h3>
                 <p className="mt-2 leading-relaxed">{d}</p>
               </div>
             </li>

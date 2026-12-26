@@ -14,7 +14,7 @@ export function Section({ id, className, children }: { id?: string; className?: 
 /** 見出し。lines の区切りでだけ折り返すので、スマホでも単語の途中で切れない。 */
 export function Heading({ lines, className }: { lines: string[]; className?: string }) {
   return (
-    <h2 className={cn("text-center text-[1.625rem] font-bold leading-snug text-ink sm:text-3xl lg:text-4xl lg:leading-snug", className)}>
+    <h2 className={cn("text-center text-[1.625rem] font-bold leading-snug text-ink max-[359px]:text-2xl sm:text-3xl lg:text-4xl lg:leading-snug", className)}>
       {lines.map((l) => (
         <span key={l} className="inline-block">
           {l}
