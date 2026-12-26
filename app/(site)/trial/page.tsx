@@ -17,7 +17,7 @@ const steps = [
 export default function TrialPage() {
   return (
     <div className="bg-white">
-      <PageHeader title="14日間無料体験のお申し込み">フォームからお申し込みいただくと、招待コードの発行方法をメールでお送りします。</PageHeader>
+      <PageHeader title="14日間無料体験のお申し込み" lines={["14日間無料体験の", "お申し込み"]}>フォームからお申し込みいただくと、招待コードの発行方法をメールでお送りします。</PageHeader>
 
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-10 sm:px-8 md:grid-cols-[1fr_1.25fr] lg:gap-16 lg:py-14">
         <div className="md:sticky md:top-32">

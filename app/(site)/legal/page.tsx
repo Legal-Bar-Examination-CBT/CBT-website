@@ -34,7 +34,7 @@ const rows: [string, ReactNode][] = [
 export default function LegalPage() {
   return (
     <div className="bg-white">
-      <PageHeader title="特定商取引法に基づく表記" />
+      <PageHeader title="特定商取引法に基づく表記" lines={["特定商取引法に", "基づく表記"]} />
       <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8 lg:py-16">
         <dl className="divide-y border-y">
           {rows.map(([k, v]) => (
