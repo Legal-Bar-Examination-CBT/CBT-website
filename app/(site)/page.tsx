@@ -12,9 +12,9 @@ import { formatUpdateDate, updates } from "@/lib/updates"
 import { VOICE_NAME, VOICE_PATH } from "@/lib/voice-r8"
 
 const problems = [
-  { t: "CBTに慣れる機会がない", d: "本番のような画面で練習できる場所が少ない。", src: "/lp-import/problem-cbt.png", w: 582, h: 656 },
-  { t: "予備校は費用が高い", d: "CBTの練習のためだけに、高額な費用はかけにくい。", src: "/lp-import/problem-cost.png", w: 644, h: 762 },
-  { t: "操作に不安がある", d: "当日に戸惑うと、答案を書く時間が減ってしまう。", src: "/lp-import/problem-anxiety.png", w: 556, h: 533 },
+  { t: ["CBTに", "慣れる", "機会がない"], d: ["本番のような", "画面で", "練習できる", "場所が", "少ない。"], src: "/lp-import/problem-cbt.png", w: 582, h: 656 },
+  { t: ["予備校は", "費用が", "高い"], d: ["CBTの", "練習の", "ためだけに、", "高額な", "費用は", "かけにくい。"], src: "/lp-import/problem-cost.png", w: 644, h: 762 },
+  { t: ["操作に", "不安が", "ある"], d: ["当日に", "戸惑うと、", "答案を書く", "時間が", "減って", "しまう。"], src: "/lp-import/problem-anxiety.png", w: 556, h: 533 },
 ]
 
 /** 法務省の体験版にもある操作だけを載せる。体験版にないものは originals へ。 */
@@ -34,17 +34,17 @@ const originals = [
 
 const reasons = [
   {
-    label: "独自開発", t: "自社で独自にシステム構築",
+    label: "独自開発", t: ["自社で独自に", "システム構築"],
     d: "システム開発を自社内で完結させることでコストを最小化。受験生が本当に必要な機能だけを搭載し、論文・短答のCBTシステム、メモ機能、AI機能（準備中）など、使い勝手にこだわりました。",
     art: <Image src="/lp-import/lp-020-original.png" alt="" width={912} height={731} sizes="224px" className="h-auto w-56" />,
   },
   {
-    label: "受験生視点", t: "受験生だったからこその設計",
+    label: "受験生視点", t: ["受験生だった", "からこその設計"],
     d: "製作者は元受験生。短答式・論文式を突破するために実際に必要だった機能を優先して搭載。教育機関の論理ではなく、受験生の論理で作られたサービスです。",
     art: <Study className="w-40" />,
   },
   {
-    label: "安心トライアル", t: "購入前に14日間じっくり試せる",
+    label: "安心トライアル", t: ["購入前に14日間", "じっくり試せる"],
     d: "14日間の無料トライアルで操作性と学習体験を十分に確認してから、ご継続いただけます。急かさない、押し付けない、それが私たちのスタイルです。",
     art: <Calendar14 className="w-36" />,
   },
@@ -62,6 +62,13 @@ const faqs = [
   ["いつでも解約できますか？", "はい。解約も再開も、いつでもできます。"],
 ]
 
+/** 配列の区切りでだけ折り返すので、幅が狭くても単語の途中で切れない。 */
+function Phrases({ of }: { of: string[] }) {
+  return of.map((x) => (
+    <span key={x} className="inline-block">{x}</span>
+  ))
+}
+
 export default function HomePage() {
   return (
     <div className="bg-white">
@@ -72,12 +79,12 @@ export default function HomePage() {
       {/* 困りごと */}
       <Section className="bg-pale">
         <Heading lines={["こんなことに", "困っていませんか？"]} />
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-3 gap-2 md:gap-5">
           {problems.map((p) => (
-            <li key={p.t} className="flex flex-col overflow-hidden rounded-2xl bg-white px-6 pt-7">
-              <h3 className="text-xl font-bold text-ink md:text-lg lg:text-xl">{p.t}</h3>
-              <p className="mt-2 leading-relaxed">{p.d}</p>
-              <Image src={p.src} alt="" width={p.w} height={p.h} sizes="200px" className="mx-auto mt-auto h-44 w-auto pt-6" />
+            <li key={p.src} className="flex flex-col overflow-hidden rounded-xl bg-white px-2 pt-4 md:rounded-2xl md:px-6 md:pt-7">
+              <h3 className="text-[0.9375rem] font-bold leading-snug text-ink md:text-lg lg:text-xl"><Phrases of={p.t} /></h3>
+              <p className="mt-2 text-xs leading-relaxed md:text-base md:leading-relaxed"><Phrases of={p.d} /></p>
+              <Image src={p.src} alt="" width={p.w} height={p.h} sizes="200px" className="mx-auto mt-auto h-24 w-auto pt-3 md:h-44 md:pt-6" />
             </li>
           ))}
         </ul>
@@ -152,16 +159,16 @@ export default function HomePage() {
           </strong>
           <span className="mt-2 inline-block">開発費を最小限に抑え、手の届く価格を実現。</span>
         </p>
-        <ol className="mx-auto mt-10 max-w-4xl divide-y divide-primary/20">
+        <ol className="mx-auto mt-6 max-w-4xl divide-y sm:mt-10 divide-primary/20">
           {reasons.map((r, i) => (
-            <li key={r.label} className="grid items-center gap-6 py-10 sm:grid-cols-[14rem_1fr] sm:gap-12">
+            <li key={r.label} className="grid grid-cols-[6rem_1fr] items-start gap-4 py-7 sm:grid-cols-[14rem_1fr] sm:items-center sm:gap-12 sm:py-10">
               <div className="flex justify-center">{r.art}</div>
               <div>
                 <p className="font-bold text-primary">
                   {String(i + 1).padStart(2, "0")} {r.label}
                 </p>
-                <h3 className="mt-2 text-xl font-bold text-ink sm:text-2xl">{r.t}</h3>
-                <p className="mt-3 leading-loose">{r.d}</p>
+                <h3 className="mt-1 text-lg font-bold leading-snug text-ink sm:mt-2 sm:text-2xl"><Phrases of={r.t} /></h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed sm:mt-3 sm:text-base sm:leading-loose">{r.d}</p>
               </div>
             </li>
           ))}
