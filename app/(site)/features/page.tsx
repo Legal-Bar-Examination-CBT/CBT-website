@@ -1,461 +1,185 @@
 import type { Metadata } from "next"
-import { 
-  PenLine, 
-  ListChecks, 
-  Sparkles, 
-  BarChart3, 
-  Clock, 
-  FileText, 
-  CheckCircle2,
-  TrendingUp,
-  Brain,
-  Target,
-  Zap,
-  Shield
-} from "lucide-react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { SubjectsSection } from "@/components/features/subjects-section"
+import Image from "next/image"
+import Link from "next/link"
+import type { ReactNode } from "react"
+import { Check, Highlighter, NotebookPen, PaintBucket, Pencil, Shapes, Timer, Type, ZoomIn } from "lucide-react"
+import { PdfFolder, SavedAnswer, Scored } from "@/components/illustrations"
+import { PageHeader } from "@/components/page-header"
+import { Closing, Heading, More, Section } from "@/components/section"
+import { headerFeatures } from "@/lib/site-navigation"
 
 export const metadata: Metadata = {
-  title: "機能紹介",
-  description: "司法試験CBT問題演習ビューワーの論文式演習、短答式演習、AI分析機能を詳しくご紹介します。",
+  title: "機能",
+  description: "司法試験CBT問題演習ビューワーの機能一覧。論文式演習、短答式演習、収録過去問、答案の保存と復習を、実際の画面で紹介します。",
 }
 
-const ronbunFeatures = [
+/** 実際のアプリで確認できた機能だけを載せる。 */
+const essay = [
+  ["3つの画面を並べて起案", "問題・法文・答案を同時に表示。配置の入れ替えもできます。"],
+  ["法文をすばやく引く", "条文番号で移動、目次やキーワードで検索。よく使う条文には付箋を付けられます。"],
+  ["本番と同じ字数の答案欄", "1行30文字、1頁23行。行数と文字数も表示されます。"],
+  ["答案の編集", "コピー、切り取り、貼り付け、元に戻す、検索、一括置換に対応しています。"],
+  ["試験時間を決めて始める", "120分、180分のほか、自由な時間でも設定できます。"],
+]
+
+const mcq = [
+  ["解答内容の一覧", "解答済みと未解答を、問題を見ながら確認できます。"],
+  ["「後で見直す」の印", "迷った問題に印を付けて、後から戻れます。"],
+  ["その場で採点", "解き終えたら「採点」を押すだけです。"],
+  ["問題文への書き込み", "マーカーやペン、図形は短答式でも使えます。"],
+]
+
+const tools = [
+  { Icon: Highlighter, t: "5色マーカー" },
+  { Icon: Pencil, t: "ペン" },
+  { Icon: Type, t: "文字入力" },
+  { Icon: Shapes, t: "○△×の図形" },
+  { Icon: NotebookPen, t: "メモ" },
+  { Icon: PaintBucket, t: "配色・フィルタ" },
+  { Icon: ZoomIn, t: "拡大・縮小" },
+  { Icon: Timer, t: "残り時間" },
+]
+
+const basics = ["憲法", "行政法", "民法", "商法", "民事訴訟法", "刑法", "刑事訴訟法"]
+/** 演習アプリの収録内容（frontend/src/data/examData.ts と、メニューの絞り込み）に合わせる。 */
+const collections = [
   {
-    icon: PenLine,
-    title: "フル機能エディタ",
-    description: "法律文書に最適化されたエディタ。条文引用、判例参照のショートカット機能を搭載。"
+    exam: "司法試験",
+    rows: [
+      { kind: "論文式：基本7科目", subjects: basics },
+      { kind: "論文式：選択科目", subjects: ["倒産法", "租税法", "経済法", "知的財産法", "労働法", "環境法", "国際関係法（公法系）", "国際関係法（私法系）"] },
+      { kind: "短答式", subjects: ["憲法", "民法", "刑法"] },
+    ],
   },
   {
-    icon: Clock,
-    title: "リアルタイム文字数カウント",
-    description: "制限文字数に対する進捗を常に表示。本番と同じ環境で練習できます。"
-  },
-  {
-    icon: Brain,
-    title: "AI即時添削",
-    description: "提出後すぐにAIが答案を分析。論点の網羅性、論理構成、法的表現を評価します。"
-  },
-  {
-    icon: Target,
-    title: "論点チェックリスト",
-    description: "問題ごとに必要な論点を一覧表示。どの論点が書けていないかを可視化。"
-  },
-  {
-    icon: BarChart3,
-    title: "答案比較機能",
-    description: "過去の合格答案や他ユーザーの答案と比較。どこが足りないかを客観的に把握。"
-  },
-  {
-    icon: FileText,
-    title: "答案履歴管理",
-    description: "過去の答案をすべて保存。成長の軌跡を振り返り、弱点克服に活かせます。"
+    exam: "予備試験",
+    rows: [
+      { kind: "論文式", subjects: [...basics, "法律実務基礎（民事）", "法律実務基礎（刑事）", "一般教養"] },
+      { kind: "短答式：平成25年から", subjects: ["憲法・行政法", "民法・商法・民事訴訟法", "刑法・刑事訴訟法", "一般教養"] },
+    ],
   },
 ]
 
-const tantouFeatures = [
-  {
-    icon: ListChecks,
-    title: "全年度過去問収録",
-    description: "昭和から令和まで、すべての短答式過去問を収録。年度・科目で絞り込み可能。"
-  },
-  {
-    icon: TrendingUp,
-    title: "正解率分布グラフ",
-    description: "全ユーザーの正解率をグラフ化。自分の位置を客観的に把握できます。"
-  },
-  {
-    icon: Zap,
-    title: "弱点問題自動抽出",
-    description: "間違えた問題、迷った問題を自動でピックアップ。効率的な復習を実現。"
-  },
-  {
-    icon: CheckCircle2,
-    title: "解説表示機能",
-    description: "各問題に詳細な解説を表示。なぜその答えなのかを深く理解できます。"
-  },
-  {
-    icon: Shield,
-    title: "本番モード",
-    description: "制限時間付きで本番さながらの演習が可能。緊張感を持って取り組めます。"
-  },
-  {
-    icon: BarChart3,
-    title: "科目別成績管理",
-    description: "民法、刑法、憲法など科目ごとの正解率を管理。バランスよく学習を進められます。"
-  },
+const review = [
+  { Art: SavedAnswer, t: "答案を32件まで保存", d: "問題文への書き込みも一緒に保存。途中から再開でき、時間切れのときは自動で保存されます。" },
+  { Art: PdfFolder, t: "Wordに出力", d: "30文字×23行の形式で書き出せます。添削に出すときや、印刷して見直すときに使えます。" },
+  { Art: Scored, t: "短答式の復習リスト", d: "間違えた問題や気になる問題を入れておき、まとめて解き直せます。" },
 ]
 
-const aiFeatures = [
-  {
-    icon: Sparkles,
-    title: "学習進捗ダッシュボード",
-    description: "日々の学習時間、演習数、正解率をビジュアルで表示。モチベーション維持に。"
-  },
-  {
-    icon: Brain,
-    title: "弱点分野AI分析",
-    description: "AIがあなたの回答パターンを分析。どの分野が弱いかを特定し、優先順位を提案。"
-  },
-  {
-    icon: Target,
-    title: "推奨学習プラン",
-    description: "目標日までの最適な学習スケジュールをAIが自動生成。迷わず学習を進められます。"
-  },
-  {
-    icon: TrendingUp,
-    title: "予測スコア算出",
-    description: "現在の学力から本番での予測点数を算出。合格ラインまでの距離を可視化。"
-  },
-]
+function Points({ items }: { items: string[][] }) {
+  return (
+    <ul className="space-y-5">
+      {items.map(([t, d]) => (
+        <li key={t} className="flex gap-3">
+          <Check aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" strokeWidth={3} />
+          <div>
+            <h3 className="font-bold text-ink">{t}</h3>
+            <p className="mt-1 leading-relaxed">{d}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const Lead = ({ children }: { children: ReactNode }) => (
+  <p className="mx-auto mt-4 max-w-2xl text-pretty leading-relaxed sm:text-center">{children}</p>
+)
 
 export default function FeaturesPage() {
   return (
-    <div className="pt-16">
-      {/* ヒーロー＋対応科目を同一背景でコンパクトに */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5 -z-10" />
-        <div className="absolute top-1/4 right-1/4 h-64 w-64 rounded-full bg-primary/10 blur-3xl -z-10" />
+    <div className="bg-white">
+      <PageHeader title="機能">論文式も短答式も、本番さながらの画面で。解いた後の保存と復習までできます。</PageHeader>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-0 pt-8 sm:px-6 sm:pt-10 lg:px-8 lg:pt-11">
-          <div className="mx-auto max-w-2xl px-2 text-center sm:px-0">
-            <Badge variant="secondary" className="mb-2 sm:mb-3">
-              Features
-            </Badge>
-            <h1 className="text-balance text-3xl font-bold text-foreground sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
-              合格に必要な機能を、
-              <br />
-              <span className="text-primary">すべてひとつに。</span>
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:text-base lg:text-[1.05rem]">
-              論文式の添削から短答式の演習、AIによる学習分析まで。
-              <br className="hidden sm:inline" />
-              司法試験合格に必要な機能をすべて搭載しています。
-            </p>
+      <nav aria-label="このページの内容" className="border-b">
+        <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-7 gap-y-1 px-5 py-3 sm:px-8">
+          {headerFeatures.map((f) => (
+            <li key={f.href}>
+              <Link href={f.href} className="inline-flex min-h-11 items-center font-bold text-primary hover:underline">{f.title}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <Section id="ronbun">
+        <Heading lines={["論文式演習"]} />
+        <Lead>問題を読み、法文を引き、答案を書く。3つの作業を1つの画面で行います。</Lead>
+        <Image src="/app/essay.jpg" alt="論文式の演習画面。左に問題、右上に法文、右下に答案" width={1280} height={800} sizes="(min-width: 1152px) 1088px, 100vw" className="mt-10 h-auto w-full rounded-lg border" />
+        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
+          <Points items={essay} />
+          <div>
+            <h3 className="font-bold text-ink">画面のツール</h3>
+            <ul className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border">
+              {tools.map(({ Icon, t }) => (
+                <li key={t} className="flex items-center gap-3 bg-white px-4 py-5 text-sm font-medium sm:text-base">
+                  <Icon aria-hidden="true" className="size-6 shrink-0 text-primary" strokeWidth={1.75} />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+      </Section>
 
-        <SubjectsSection compact />
-      </section>
-
-      {/* Features Tabs */}
-      <section className="border-t border-border/40 bg-background pb-14 pt-5 sm:pb-16 sm:pt-6 lg:pt-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Tabs defaultValue="ronbun" className="space-y-8 sm:space-y-10 lg:space-y-12">
-            <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3 h-auto p-1">
-              <TabsTrigger value="ronbun" className="py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                <PenLine className="h-4 w-4 mr-2" />
-                論文式演習
-              </TabsTrigger>
-              <TabsTrigger value="tantou" className="py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                <ListChecks className="h-4 w-4 mr-2" />
-                短答式演習
-              </TabsTrigger>
-              <TabsTrigger value="ai" className="py-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-                <Sparkles className="h-4 w-4 mr-2" />
-                AI分析
-              </TabsTrigger>
-            </TabsList>
-
-            {/* 論文式演習 */}
-            <TabsContent value="ronbun" id="ronbun" className="space-y-12">
-              {/* Demo UI */}
-              <div className="rounded-2xl bg-card shadow-xl border overflow-hidden max-w-4xl mx-auto">
-                <div className="flex items-center gap-2 bg-muted/50 px-4 py-3 border-b">
-                  <div className="flex gap-1.5">
-                    <div className="h-3 w-3 rounded-full bg-red-400" />
-                    <div className="h-3 w-3 rounded-full bg-yellow-400" />
-                    <div className="h-3 w-3 rounded-full bg-primary/70" />
-                  </div>
-                  <div className="flex-1 flex justify-center">
-                    <span className="text-xs text-muted-foreground">論文式演習エディタ</span>
-                  </div>
-                </div>
-                
-                <div className="grid lg:grid-cols-3">
-                  {/* Editor Area */}
-                  <div className="lg:col-span-2 p-6 border-r">
-                    <div className="flex items-center justify-between mb-4">
-                      <Badge>令和7年 司法試験 憲法 第1問</Badge>
-                      <span className="text-sm text-muted-foreground">残り時間: 01:45:32</span>
-                    </div>
-                    <div className="bg-muted/30 rounded-lg p-4 min-h-[200px] border">
-                      <p className="text-sm text-foreground leading-relaxed">
-                        第1　設問1について
-                      </p>
-                      <p className="text-sm text-foreground leading-relaxed mt-2">
-                        1　本件規制の憲法上の問題点
-                      </p>
-                      <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                        本件条例は、特定の表現内容を規制するものであり、
-                        憲法21条1項が保障する表現の自由との関係で問題となる...
-                      </p>
-                      <div className="mt-2 h-px w-20 bg-primary animate-pulse" />
-                    </div>
-                    <div className="flex items-center justify-between mt-4 text-sm text-muted-foreground">
-                      <span>文字数: 1,234 / 4,000</span>
-                      <div className="flex gap-2">
-                        <Badge variant="outline">自動保存済み</Badge>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* AI Feedback Panel */}
-                  <div className="p-6 bg-secondary/30">
-                    <h3 className="font-semibold text-sm mb-4 flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-accent" />
-                      AIフィードバック
-                    </h3>
-                    <div className="space-y-3">
-                      <div className="p-3 rounded-lg bg-accent/10 border border-accent/20">
-                        <p className="text-xs font-medium text-accent">論点カバー率</p>
-                        <p className="text-2xl font-bold text-foreground">78%</p>
-                      </div>
-                      <div className="p-3 rounded-lg bg-card border">
-                        <p className="text-xs font-medium text-muted-foreground">検出された論点</p>
-                        <ul className="mt-2 space-y-1 text-xs">
-                          <li className="flex items-center gap-2">
-                            <CheckCircle2 className="h-3 w-3 text-accent" />
-                            表現の自由の保障
-                          </li>
-                          <li className="flex items-center gap-2">
-                            <CheckCircle2 className="h-3 w-3 text-accent" />
-                            規制の合憲性判断基準
-                          </li>
-                          <li className="flex items-center gap-2 text-muted-foreground">
-                            <div className="h-3 w-3 rounded-full border-2" />
-                            比例原則の適用
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Feature Cards */}
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {ronbunFeatures.map((feature) => (
-                  <Card key={feature.title} className="group hover:border-primary/50 transition-colors">
-                    <CardHeader>
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-2">
-                        <feature.icon className="h-6 w-6" />
-                      </div>
-                      <CardTitle className="text-lg">{feature.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription className="text-base">{feature.description}</CardDescription>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-
-            {/* 短答式演習 */}
-            <TabsContent value="tantou" id="tantou" className="space-y-12">
-              {/* Demo UI */}
-              <div className="rounded-2xl bg-card shadow-xl border overflow-hidden max-w-4xl mx-auto">
-                <div className="flex items-center gap-2 bg-muted/50 px-4 py-3 border-b">
-                  <div className="flex gap-1.5">
-                    <div className="h-3 w-3 rounded-full bg-red-400" />
-                    <div className="h-3 w-3 rounded-full bg-yellow-400" />
-                    <div className="h-3 w-3 rounded-full bg-primary/70" />
-                  </div>
-                  <div className="flex-1 flex justify-center">
-                    <span className="text-xs text-muted-foreground">短答式演習</span>
-                  </div>
-                </div>
-                
-                <div className="grid lg:grid-cols-3">
-                  {/* Question Area */}
-                  <div className="lg:col-span-2 p-6 border-r">
-                    <div className="flex items-center justify-between mb-4">
-                      <Badge variant="outline">民法 - 物権</Badge>
-                      <span className="text-sm text-muted-foreground">問題 15 / 50</span>
-                    </div>
-                    <div className="space-y-4">
-                      <p className="text-sm text-foreground leading-relaxed">
-                        【問題】不動産の物権変動に関する次の記述のうち、判例の趣旨に照らして正しいものはどれか。
-                      </p>
-                      <div className="space-y-2">
-                        {["1. 不動産の二重譲渡において...", "2. 取得時効の完成により...", "3. 相続による所有権の取得は...", "4. 詐欺による意思表示の取消しは...", "5. 解除による原状回復請求権は..."].map((option, i) => (
-                          <label key={i} className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${i === 1 ? 'bg-primary/10 border-primary' : 'hover:bg-muted/50'}`}>
-                            <div className={`h-5 w-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-0.5 ${i === 1 ? 'border-primary bg-primary' : 'border-muted-foreground'}`}>
-                              {i === 1 && <div className="h-2 w-2 rounded-full bg-white" />}
-                            </div>
-                            <span className="text-sm">{option}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Stats Panel */}
-                  <div className="p-6 bg-secondary/30">
-                    <h3 className="font-semibold text-sm mb-4 flex items-center gap-2">
-                      <BarChart3 className="h-4 w-4 text-primary" />
-                      正解率分布
-                    </h3>
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <div className="flex justify-between text-xs">
-                          <span>この問題の正解率</span>
-                          <span className="font-medium">67%</span>
-                        </div>
-                        <div className="h-2 bg-muted rounded-full overflow-hidden">
-                          <div className="h-full bg-accent rounded-full" style={{ width: '67%' }} />
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="flex justify-between text-xs">
-                          <span>あなたの正解率</span>
-                          <span className="font-medium">82%</span>
-                        </div>
-                        <div className="h-2 bg-muted rounded-full overflow-hidden">
-                          <div className="h-full bg-primary rounded-full" style={{ width: '82%' }} />
-                        </div>
-                      </div>
-                      <div className="pt-4 border-t">
-                        <p className="text-xs text-muted-foreground mb-2">科目別進捗</p>
-                        <div className="grid grid-cols-3 gap-2 text-center">
-                          {[{ label: "民法", value: 85 }, { label: "刑法", value: 72 }, { label: "憲法", value: 78 }].map((item) => (
-                            <div key={item.label} className="p-2 rounded-lg bg-card border">
-                              <p className="text-lg font-bold text-foreground">{item.value}%</p>
-                              <p className="text-xs text-muted-foreground">{item.label}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Feature Cards */}
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {tantouFeatures.map((feature) => (
-                  <Card key={feature.title} className="group hover:border-accent/50 transition-colors">
-                    <CardHeader>
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-colors mb-2">
-                        <feature.icon className="h-6 w-6" />
-                      </div>
-                      <CardTitle className="text-lg">{feature.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription className="text-base">{feature.description}</CardDescription>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-
-            {/* AI分析 */}
-            <TabsContent value="ai" id="ai" className="space-y-12">
-              {/* Demo UI */}
-              <div className="rounded-2xl bg-card shadow-xl border overflow-hidden max-w-4xl mx-auto">
-                <div className="flex items-center gap-2 bg-muted/50 px-4 py-3 border-b">
-                  <div className="flex gap-1.5">
-                    <div className="h-3 w-3 rounded-full bg-red-400" />
-                    <div className="h-3 w-3 rounded-full bg-yellow-400" />
-                    <div className="h-3 w-3 rounded-full bg-primary/70" />
-                  </div>
-                  <div className="flex-1 flex justify-center">
-                    <span className="text-xs text-muted-foreground">AI学習分析ダッシュボード</span>
-                  </div>
-                </div>
-                
-                <div className="p-6">
-                  <div className="grid gap-4 md:grid-cols-4 mb-6">
-                    {[
-                      { label: "今週の学習時間", value: "12.5h", change: "+2.3h" },
-                      { label: "演習問題数", value: "156", change: "+24" },
-                      { label: "平均正解率", value: "78%", change: "+3%" },
-                      { label: "予測スコア", value: "168", change: "+5" },
-                    ].map((stat) => (
-                      <div key={stat.label} className="p-4 rounded-xl bg-secondary/50 border">
-                        <p className="text-xs text-muted-foreground">{stat.label}</p>
-                        <p className="text-2xl font-bold text-foreground mt-1">{stat.value}</p>
-                        <p className="text-xs text-accent font-medium">{stat.change} 前週比</p>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  <div className="grid lg:grid-cols-2 gap-6">
-                    {/* Weakness Chart */}
-                    <div className="p-4 rounded-xl border bg-card">
-                      <h4 className="font-semibold text-sm mb-4">弱点分野分析</h4>
-                      <div className="space-y-3">
-                        {[
-                          { subject: "民法 - 債権総論", score: 45 },
-                          { subject: "刑法 - 共犯論", score: 52 },
-                          { subject: "憲法 - 人権各論", score: 61 },
-                          { subject: "民訴 - 証拠法", score: 68 },
-                        ].map((item) => (
-                          <div key={item.subject}>
-                            <div className="flex justify-between text-xs mb-1">
-                              <span>{item.subject}</span>
-                              <span className={item.score < 60 ? "text-destructive" : "text-muted-foreground"}>{item.score}%</span>
-                            </div>
-                            <div className="h-2 bg-muted rounded-full overflow-hidden">
-                              <div 
-                                className={`h-full rounded-full ${item.score < 60 ? 'bg-destructive' : 'bg-accent'}`} 
-                                style={{ width: `${item.score}%` }} 
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    {/* Recommended Plan */}
-                    <div className="p-4 rounded-xl border bg-card">
-                      <h4 className="font-semibold text-sm mb-4">今日の推奨学習</h4>
-                      <div className="space-y-3">
-                        {[
-                          { task: "民法債権総論の復習", time: "45分", priority: "高" },
-                          { task: "刑法共犯論 過去問10問", time: "30分", priority: "高" },
-                          { task: "憲法論文 1問", time: "60分", priority: "中" },
-                        ].map((item, i) => (
-                          <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50">
-                            <div className={`h-2 w-2 rounded-full ${item.priority === "高" ? "bg-destructive" : "bg-accent"}`} />
-                            <div className="flex-1">
-                              <p className="text-sm font-medium">{item.task}</p>
-                              <p className="text-xs text-muted-foreground">{item.time}</p>
-                            </div>
-                            <Badge variant={item.priority === "高" ? "destructive" : "secondary"} className="text-xs">
-                              {item.priority}
-                            </Badge>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Feature Cards */}
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                {aiFeatures.map((feature) => (
-                  <Card key={feature.title} className="group hover:border-primary/50 transition-colors">
-                    <CardHeader>
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors mb-2">
-                        <feature.icon className="h-6 w-6" />
-                      </div>
-                      <CardTitle className="text-lg">{feature.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription className="text-base">{feature.description}</CardDescription>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-          </Tabs>
+      <Section id="tantou" className="bg-pale">
+        <Heading lines={["短答式演習"]} />
+        <Lead>1問ずつ解答し、一覧で抜けを確認。採点まで続けて行えます。</Lead>
+        <div className="mt-10 grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+          <Image src="/app/mcq.jpg" alt="短答式の演習画面。右側に解答内容の一覧" width={1198} height={748} sizes="(min-width: 768px) 640px, 100vw" className="h-auto w-full rounded-lg border" />
+          <Points items={mcq} />
         </div>
-      </section>
+      </Section>
+
+      <Section id="kakomon">
+        <Heading lines={["収録過去問"]} />
+        <Lead>平成23年から令和8年まで、16年分を収録しています。</Lead>
+        <div className="mt-10 grid items-center gap-10 md:grid-cols-[1fr_1.3fr] md:gap-14">
+          <Image src="/app/select.jpg" alt="過去問を選ぶ画面。試験時間、年度、科目を選んで開始する" width={560} height={675} sizes="(min-width: 768px) 420px, 100vw" className="mx-auto h-auto w-full max-w-sm rounded-lg border" />
+          <dl className="space-y-8">
+            {collections.map(({ exam, rows }) => (
+              <div key={exam}>
+                <dt className="font-bold text-ink">{exam}</dt>
+                {rows.map(({ kind, subjects }) => (
+                  <dd key={kind} className="mt-3">
+                    <span className="block text-sm font-bold text-primary">{kind}</span>
+                    <span className="mt-1.5 flex flex-wrap gap-2">
+                      {subjects.map((s) => <span key={s} className="rounded-md bg-pale px-3 py-1.5 font-medium text-ink">{s}</span>)}
+                    </span>
+                  </dd>
+                ))}
+              </div>
+            ))}
+            <div>
+              <dt className="font-bold text-ink">手元のPDFも使えます</dt>
+              <dd className="mt-2 leading-relaxed">パソコンに保存した答練や自作の問題を読み込み、過去問と同じ画面で演習できます。</dd>
+            </div>
+          </dl>
+        </div>
+      </Section>
+
+      <Section id="review" className="bg-pale">
+        <Heading lines={["保存と復習"]} />
+        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          {review.map(({ Art, t, d }) => (
+            <li key={t} className="rounded-2xl bg-white p-7">
+              <Art className="w-28" />
+              <h3 className="mt-5 text-xl font-bold text-ink">{t}</h3>
+              <p className="mt-2 leading-relaxed">{d}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="ai">
+        <div className="rounded-2xl border-2 border-dashed border-primary/40 p-8 text-center sm:p-12">
+          <p className="font-bold text-primary">準備中</p>
+          <Heading lines={["AIノートテーキング"]} className="mt-2" />
+          <Lead>現在はまだお使いいただけません。公開の際はアップデート情報に掲載します。</Lead>
+          <More href="/updates" className="mt-7">アップデート情報</More>
+        </div>
+      </Section>
+
+      <Closing lines={["実際の画面で、", "お試しください。"]} links={[{ href: "/guide", label: "使い方を見る" }]} />
     </div>
   )
 }

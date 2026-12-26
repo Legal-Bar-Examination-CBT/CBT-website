@@ -1,13 +1,15 @@
 import Link from "next/link"
 import Image from "next/image"
 import { MapPin, Clock, Mail, ExternalLink } from "lucide-react"
-import { SITE_NAME } from "@/lib/site-brand"
+import { PRIVACY_URL, SITE_NAME, TERMS_URL } from "@/lib/site-brand"
+import { VOICE_PATH } from "@/lib/voice-r8"
 import { Separator } from "@/components/ui/separator"
 
 const footerLinks = {
   service: {
     title: "サービス",
     links: [
+      { label: "合格者の声", href: VOICE_PATH },
       { label: "機能紹介", href: "/features" },
       { label: "ご利用ガイド", href: "/guide" },
       { label: "料金プラン", href: "/pricing" },
@@ -17,7 +19,6 @@ const footerLinks = {
   content: {
     title: "コンテンツ",
     links: [
-      { label: "コラム", href: "/columns" },
       { label: "アップデート情報", href: "/updates" },
     ],
   },
@@ -25,8 +26,8 @@ const footerLinks = {
     title: "サポート",
     links: [
       { label: "お問い合わせ", href: "/contact" },
-      { label: "利用規約", href: "/terms" },
-      { label: "プライバシーポリシー", href: "/privacy" },
+      { label: "利用規約", href: TERMS_URL },
+      { label: "プライバシーポリシー", href: PRIVACY_URL },
       { label: "特定商取引法に基づく表記", href: "/legal" },
     ],
   },
@@ -74,7 +75,7 @@ export function Footer() {
             {/* System Partner */}
             <div className="mt-4 text-sm text-white/60">
               <p>システム協力：モバイルアプリシステムズ株式会社</p>
-              <p>東京都港区南青山２丁目２番15号 WIN青山5F</p>
+              <p>東京都中央区銀座1丁目12番4号 N&E BLD.6F</p>
             </div>
           </div>
 
@@ -101,7 +102,7 @@ export function Footer() {
         <Separator className="my-8 bg-white/20" />
 
         {/* Disclaimer */}
-        <div className="mb-6 text-xs text-white/50 leading-relaxed">
+        <div className="mb-6 text-xs text-white/50 leading-relaxed break-words">
           <p>
             出典：法務省ウェブサイト（https://www.moj.go.jp/jinji/shihoushiken/jinji08_00238.html）
           </p>
@@ -120,13 +121,13 @@ export function Footer() {
           </p>
           <div className="flex gap-6">
             <Link
-              href="/terms"
+              href={TERMS_URL}
               className="text-sm text-white/60 transition-colors hover:text-gold"
             >
               利用規約
             </Link>
             <Link
-              href="/privacy"
+              href={PRIVACY_URL}
               className="text-sm text-white/60 transition-colors hover:text-gold"
             >
               プライバシー
