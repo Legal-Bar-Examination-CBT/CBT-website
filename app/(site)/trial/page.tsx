@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 
 const steps = [
   { Art: FormSheet, t: "フォームを送る", d: "「お問い合わせ」の欄で「CBTのデモを申し込みたい」にチェックを入れてください。" },
-  { Art: CodeMail, t: "招待コードを受け取る", d: "メールでお送りします。届くまでに2〜3日かかる場合があります。" },
-  { Art: LaptopArt, t: "登録して演習を始める", d: "お申し込みと同じメールアドレスで登録してください。MacかWindowsのパソコンで使えます。" },
+  { Art: CodeMail, t: "招待コードを発行する", d: "自動返信のメールに、発行ページのURLと招待パスコードが載っています。発行ページで入力すると、招待コードが表示されます。" },
+  { Art: LaptopArt, t: "登録して演習を始める", d: "招待コードを発行したときと同じメールアドレスで登録してください。MacかWindowsのパソコンで使えます。" },
 ]
 
 export default function TrialPage() {
   return (
     <div className="bg-white">
-      <PageHeader title="14日間無料体験のお申し込み">フォームからお申し込みいただくと、招待コードをお送りします。</PageHeader>
+      <PageHeader title="14日間無料体験のお申し込み">フォームからお申し込みいただくと、招待コードの発行方法をメールでお送りします。</PageHeader>
 
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-10 sm:px-8 md:grid-cols-[1fr_1.25fr] lg:gap-16 lg:py-14">
         <div className="md:sticky md:top-32">

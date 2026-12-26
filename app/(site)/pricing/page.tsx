@@ -47,7 +47,7 @@ export default function PricingPage() {
               <span className="ml-1 text-xl">円（税込）</span>
             </p>
             <Cta className="mt-7" />
-            <p className="mt-4 text-sm leading-relaxed">お申し込み後に招待コードをお送りします。</p>
+            <p className="mt-4 text-sm leading-relaxed">お申し込み後、招待コードの発行方法をメールでお送りします。</p>
           </div>
           <div className="px-6 py-10 sm:px-10">
             <h2 className="text-2xl font-bold text-ink">すべて含まれます</h2>
